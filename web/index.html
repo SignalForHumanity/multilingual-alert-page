@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multilingual alert page builder (FCC WEA templates)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>Multilingual alert page builder</h1>
+<p>Fill in the FCC's official Wireless Emergency Alert templates once and get the
+translated alert page your WEA message can link to. It covers English plus 13
+languages: Spanish, Chinese (Simplified and Traditional), Tagalog, Vietnamese,
+Arabic, French, Korean, Russian, Haitian Creole, Portuguese, Hindi, German and Italian.
+The ASL video link is included too.</p>
+<p class="small">Everything runs in your browser. Nothing you type is sent anywhere, and the page
+keeps working if your connection drops while this tab stays open. Translations are the FCC's published text (DA 25-12),
+not machine translation.</p>
+</header>
+<main>
+<form id="form" autocomplete="off">
+<label for="tpl">Alert type</label>
+<select id="tpl"></select>
+
+<label for="agency">Sending agency</label>
+<input id="agency" placeholder="Clark County Emergency Management">
+
+<label for="location">Location (in English)</label>
+<input id="location" placeholder="Riverside, Elm Park and Route 9 north of Main St">
+
+<label for="time">Until (time, in English)</label>
+<input id="time" placeholder="9:45 PM CDT">
+
+<label for="url">More information URL (optional)</label>
+<input id="url" type="url" placeholder="https://example.gov/alert">
+
+<fieldset>
+<legend>Languages on the page</legend>
+<div id="langs"></div>
+<button type="button" id="all">All</button> <button type="button" id="none">Only English</button>
+</fieldset>
+</form>
+
+<section>
+<h2>English WEA text</h2>
+<p id="count" aria-live="polite"></p>
+<textarea id="wea" rows="6" readonly></textarea>
+<button type="button" id="copywea">Copy English text</button>
+<ul id="warnings" aria-live="polite"></ul>
+</section>
+
+<section>
+<h2>Alert page</h2>
+<p>Download the page, put it on your website, and send its short link as [URL] in the WEA
+(or include it in the English text). Its filename depends on the alert type.</p>
+<button type="button" id="download">Download alert page (.html)</button>
+<button type="button" id="copyall">Copy all languages as text</button>
+<div id="preview"></div>
+</section>
+</main>
+<footer class="small">
+<p>Sources: FCC Report and Order DA 25-12 (Appendices C and D) and the FCC's Multilingual
+Wireless Emergency Alert Guidance (July 2025). Not affiliated with the FCC. Always check an alert
+before sending it. <a href="https://github.com/SignalForHumanity/multilingual-alert-page">Source code and documentation</a>.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
